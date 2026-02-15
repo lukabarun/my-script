@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pseudo-klase – skripta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root{
+      --bg:#0f172a;        /* tamna pozadina */
+      --card:#111827;      /* kartice */
+      --accent:#38bdf8;    /* naglasak */
+      --text:#e5e7eb;      /* tekst */
+      --muted:#94a3b8;     /* sporedni tekst */
+      --code:#020617;      /* code block */
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      background:linear-gradient(180deg,#020617 0%, #0f172a 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background:rgba(2,6,23,.6);
+      border-bottom:1px solid rgba(148,163,184,.15);
+    }
+    .wrap{max-width:1100px;margin:auto;padding:24px}
+    .title{
+      display:flex;align-items:center;gap:14px
+    }
+    .badge{
+      padding:6px 10px;border-radius:999px;
+      background:rgba(56,189,248,.15);color:var(--accent);
+      font-weight:600;font-size:12px
+    }
+    nav a{
+      color:var(--muted);text-decoration:none;margin-right:14px;font-weight:500
+    }
+    nav a:hover{color:var(--accent)}
+
+    main{padding:24px}
+    .grid{
+      display:grid;grid-template-columns: 280px 1fr;gap:24px
+    }
+    @media (max-width: 900px){.grid{grid-template-columns:1fr}}
+
+    aside{
+      background:rgba(2,6,23,.6);
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:var(--radius);
+      padding:18px;position:sticky;top:96px;height:fit-content
+    }
+    aside h3{margin-top:0}
+    aside a{
+      display:block;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px
+    }
+    aside a:hover{background:rgba(56,189,248,.12);color:var(--accent)}
+
+    section{
+      background:var(--card);
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:var(--radius);
+      padding:22px;margin-bottom:22px
+    }
+    section h2{margin-top:0}
+    .note{
+      border-left:4px solid var(--accent);
+      background:rgba(56,189,248,.08);
+      padding:12px 14px;border-radius:10px;color:#dbeafe
+    }
+    pre{
+      background:var(--code);
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:14px;padding:16px;overflow:auto
+    }
+    code{color:#e2e8f0}
+
+    .demo a{
+      color:var(--accent);text-decoration:none;font-weight:600
+    }
+    .demo a:hover{text-decoration:underline}
+
+    footer{color:var(--muted);text-align:center;padding:40px 20px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap title">
+      <span class="badge">CSS</span>
+      <h1>Pseudo‑klase – skripta</h1>
+      <nav style="margin-left:auto">
+        <a href="#uvod">Uvod</a>
+        <a href="#linkovi">Linkovi</a>
+        <a href="#forme">Forme</a>
+        <a href="#primjeri">Primjeri</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <aside>
+        <h3>Sadržaj</h3>
+        <a href="#uvod">Uvod</a>
+        <a href="#hover">:hover</a>
+        <a href="#active">:active</a>
+        <a href="#focus">:focus</a>
+        <a href="#visited">:visited</a>
+        <a href="#forme">Pseudo‑klase formi</a>
+      </aside>
+
+      <div>
+        <section id="uvod">
+          <h2>Uvod</h2>
+          <p>Pseudo‑klase opisuju <strong>posebna stanja elemenata</strong> (npr. kad je miš iznad elementa ili kad je polje fokusirano).</p>
+          <div class="note">Sintaksa: <code>selektor:pseudo-klasa { svojstvo: vrijednost; }</code></div>
+        </section>
+
+        <section id="hover">
+          <h2>:hover</h2>
+          <p>Aktivira se kada korisnik pređe mišem preko elementa.</p>
+          <pre><code>a:hover {
+  color: #38bdf8;
+}</code></pre>
+          <div class="demo">Primjer: <a href="#">Pređi mišem</a></div>
+        </section>
+
+        <section id="active">
+          <h2>:active</h2>
+          <p>Aktivna dok je element kliknut.</p>
+          <pre><code>button:active {
+  transform: scale(0.98);
+}</code></pre>
+        </section>
+
+        <section id="focus">
+          <h2>:focus</h2>
+          <p>Primjenjuje se kada element dobije fokus (tipkovnica ili klik).</p>
+          <pre><code>input:focus {
+  outline: 2px solid #38bdf8;
+}</code></pre>
+        </section>
+
+        <section id="visited">
+          <h2>:visited</h2>
+          <p>Stil za već posjećene linkove.</p>
+          <pre><code>a:visited {
+  color: #94a3b8;
+}</code></pre>
+        </section>
+
+        <section id="forme">
+          <h2>Pseudo‑klase za forme</h2>
+          <ul>
+            <li><code>:checked</code> – označeni checkbox/radio</li>
+            <li><code>:disabled</code> – onemogućen element</li>
+            <li><code>:required</code> – obavezno polje</li>
+          </ul>
+          <pre><code>input:checked { accent-color: #38bdf8; }
+input:disabled { opacity: .5; }</code></pre>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © Skripta – redizajnirana, čista i pregledna ✨
+  </footer>
+</body>
+</html>
